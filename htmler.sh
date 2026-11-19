@@ -13,6 +13,9 @@
 # v7: Verilog, SystemVerilog, LLVM IR, a reader font picker
 #     (Inter, Palatino, JetBrains Mono, Fira Code, and others),
 #     and a font-size stepper.
+# v8: "Sage" color scheme: Space Grotesk headings, Inter body, JetBrains Mono
+#     code, flat cards.
+#     Inline SVG diagrams: <figure class="fig"> with theme-aware s-*/t-* classes.
 #
 # Usage: ./htmler.sh [-o output.html] [-x dir ...] [-f file ...] [file ...]
 #   -o output.html   Name of the generated HTML (default: combine_docs.html)
@@ -444,7 +447,7 @@ def restore_latex_delimiters(body_html, replacements):
     return body_html
 
 
-# Colored prose marks, same hues as the strategy-comparison notes:
+# Colored prose marks:
 #   {gc}graph_cut{/gc}  {cc}cell_count{/cc}  {st}static{/st}  {dy}dynamic{/dy}
 #   {fail}failed{/fail}  {pass}passed{/pass}
 # Friendly aliases (rust, blue, green, purple, bad, ok, …) map to those classes.
@@ -700,9 +703,10 @@ def add_collapsible_sections(body_html):
 # Pygments tokenizes each code block into <span class="k">, <span class="nf">…
 # using short token classes. Rather than ship one hard-coded palette, we emit
 # CSS for a family of named schemes (VS Code, Monokai, One Dark Pro, Tokyo
-# Night, Ayu, Catppuccin, Paper, Classic, High Contrast) — each with a dark
-# and a light variant. Paper is the warm editorial palette (cream paper / ink,
-# Palatino, rust · navy · olive · purple prose).
+# Night, Ayu, Catppuccin, Paper, Sage, Classic, High Contrast) — each
+# with a dark and a light variant. Paper is the warm editorial palette (cream
+# paper / ink, Palatino, rust · navy · olive · purple prose). Sage is the
+# sage-and-ink palette (Space Grotesk, Inter).
 # Every rule is scoped by BOTH
 # the active scheme and the light/dark mode, e.g.
 #   body[data-scheme="vscode"][data-theme="dark"] .tab-content pre code.pygcode .k
@@ -854,7 +858,7 @@ SYNTAX_SCHEMES = [
             'error': '#d20f39',
         },
     }),
-    # Warm editorial palette from the strategy-comparison notes: cream paper and
+    # Warm editorial palette: cream paper and
     # dark ink, with rust / navy / olive / purple as the prose colors. Light
     # mode code sits on the cream card with those dark hues; dark mode code
     # sits on ink with the lifted hues. Heading colors are set in SCHEME_UI.
@@ -876,6 +880,28 @@ SYNTAX_SCHEMES = [
             'namespace': '#1d4e89', 'builtin': '#1d4e89', 'constant': '#9a3412',
             'variable': '#1c1915', 'attribute': '#3f6212', 'tag': '#9a3412',
             'error': '#9f1239',
+        },
+    }),
+    # Sage: sage paper and ink, with a green accent as the keyword color. Code
+    # sits on a tinted code-block fill (#edf2f0 / #111a17) with a muted border.
+    ('sage', 'Sage', {
+        'dark': {
+            'bg': '#111a17', 'border': '#26332e', 'base': '#e2eae7',
+            'comment': '#95a59f', 'keyword': '#3fcfa5', 'type': '#7cc4ec',
+            'operator': '#c3d0cb', 'string': '#f2a654', 'number': '#c8a2f0',
+            'function': '#8fd3f0', 'decorator': '#c8a2f0', 'klass': '#7cc4ec',
+            'namespace': '#7cc4ec', 'builtin': '#3fcfa5', 'constant': '#c8a2f0',
+            'variable': '#e2eae7', 'attribute': '#7cc4ec', 'tag': '#3fcfa5',
+            'error': '#f97066',
+        },
+        'light': {
+            'bg': '#edf2f0', 'border': '#d8e0dc', 'base': '#17211e',
+            'comment': '#56645f', 'keyword': '#0b7a60', 'type': '#1f5f8b',
+            'operator': '#3a4a45', 'string': '#a8550a', 'number': '#6b46a8',
+            'function': '#0e6a85', 'decorator': '#6b46a8', 'klass': '#1f5f8b',
+            'namespace': '#1f5f8b', 'builtin': '#0b7a60', 'constant': '#6b46a8',
+            'variable': '#17211e', 'attribute': '#1f5f8b', 'tag': '#0b7a60',
+            'error': '#b42318',
         },
     }),
     # The original htmler palette (GitHub-flavored code tokens on htmler's own
@@ -929,9 +955,16 @@ DEFAULT_SCHEME = 'vscode'
 # id -> {'dark': {...}, 'light': {...}} for quick token-color lookups.
 SYNTAX_SCHEMES_BY_ID = {s: palettes for s, _label, palettes in SYNTAX_SCHEMES}
 
-# Serif stack used by the Paper scheme (same faces as the strategy notes).
+# Serif stack used by the Paper scheme.
 _PAPER_FONT = ('"Iowan Old Style", Palatino, "Palatino Linotype", '
                '"Book Antiqua", Georgia, serif')
+
+# Sage: Inter for prose, Space Grotesk for headings and table heads.
+# Code stays on the page-wide JetBrains Mono (--font-mono).
+_SAGE_BODY_FONT = ('"Inter", -apple-system, "Segoe UI", Roboto, '
+                   '"Helvetica Neue", Arial, sans-serif')
+_SAGE_DISPLAY_FONT = ('"Space Grotesk", "Helvetica Neue", Arial, '
+                      'sans-serif')
 
 # Whole-page UI palette per scheme+mode. These drive the CSS custom properties
 # (page/sidebar/header backgrounds, borders, text, accent), so switching scheme
@@ -987,7 +1020,7 @@ SCHEME_UI = {
                   'border': '#ccd0da', 'text': '#4c4f69', 'text2': '#6c6f85',
                   'text3': '#8c8fa1', 'accent': '#1e66f5', 'toc': '#8839ef'},
     },
-    # Cream paper in the light, the notes' ink (#1c1915) in the dark. `content`
+    # Cream paper in the light, ink (#1c1915) in the dark. `content`
     # is the page field; `surface` is the sidebar card; `card` is tables.
     # Headings stay the ink/paper color — the rust/navy/olive/purple live on
     # the {gc} {cc} {st} {dy} prose marks, not on every title.
@@ -1006,6 +1039,27 @@ SCHEME_UI = {
                   'h1': '#1c1915', 'h2': '#1c1915', 'h3': '#1c1915', 'h4': '#1c1915',
                   'inline': '#9a3412', 'table': '#5c564c',
                   'font': _PAPER_FONT, 'flat': True},
+    },
+    # Sage: `bg` is the page, `surface` the sidebar and header, `card` the
+    # table fill, `elev` the inline-code and table-head fill. Accent is green;
+    # `toc` is a warm ochre.
+    'sage': {
+        'dark':  {'bg': '#0e1412', 'content': '#0e1412', 'surface': '#141c19',
+                  'elev': '#111a17', 'card': '#141c19',
+                  'border': '#26332e', 'text': '#e2eae7', 'text2': '#95a59f',
+                  'text3': '#7f8e88', 'accent': '#3fcfa5', 'toc': '#f2a654',
+                  'h1': '#e2eae7', 'h2': '#e2eae7', 'h3': '#e2eae7', 'h4': '#e2eae7',
+                  'inline': '#3fcfa5', 'table': '#95a59f',
+                  'font': _SAGE_BODY_FONT, 'display': _SAGE_DISPLAY_FONT,
+                  'flat': True},
+        'light': {'bg': '#f5f7f6', 'content': '#f5f7f6', 'surface': '#ffffff',
+                  'elev': '#edf2f0', 'card': '#ffffff',
+                  'border': '#d8e0dc', 'text': '#17211e', 'text2': '#56645f',
+                  'text3': '#7b8883', 'accent': '#0b7a60', 'toc': '#a8550a',
+                  'h1': '#17211e', 'h2': '#17211e', 'h3': '#17211e', 'h4': '#17211e',
+                  'inline': '#0b7a60', 'table': '#56645f',
+                  'font': _SAGE_BODY_FONT, 'display': _SAGE_DISPLAY_FONT,
+                  'flat': True},
     },
     'highcontrast': {
         'dark':  {'bg': '#000000', 'surface': '#0d0d0d', 'elev': '#1a1a1a',
@@ -1096,6 +1150,8 @@ def _scheme_ui_css(scheme, mode):
     }
     if ui.get('font'):
         v['--font-sans'] = ui['font']
+    if ui.get('display'):
+        v['--font-display'] = ui['display']
     if 'radius' in ui:
         v['--radius-sm'] = ui['radius']
         v['--radius-md'] = ui['radius']
@@ -1182,8 +1238,9 @@ DIAGRAM_FENCE_RE = re.compile(
 # Alternative authoring form for "ASCII in the .md, boxes in the HTML":
 # put the DSL inside an HTML comment (invisible to Markdown viewers) and keep
 # the human-readable ASCII art in a normal fenced block right after it. At build
-# time we render the comment into boxes and DROP the immediately-following ASCII
-# fence, so the .md shows ASCII and the generated HTML shows the boxes.
+# time we render the comment into boxes and keep the immediately-following ASCII
+# fence as a collapsed "Details" block, so the .md shows ASCII and the generated
+# HTML shows the boxes with the ASCII art under Details.
 #
 #   <!--diagram
 #   title: shared_ptr layout
@@ -1207,6 +1264,33 @@ DIAGRAM_COMMENT_RE = re.compile(
 _DBOX_RE = re.compile(r'^box\s*\[([^\]]*)\]\s*(.*)$', re.IGNORECASE)
 _DIAGRAM_COLORS = {'blue', 'green', 'orange', 'red', 'purple', 'teal',
                    'gray', 'grey'}
+
+
+def _fenced_code_spans(text):
+    """Character spans of fenced code blocks in Markdown text.
+
+    A ```diagram fence is diagram markup rather than code, so it is not
+    included. Diagram syntax that is written as an example inside another code
+    fence falls inside one of these spans and is left as plain code."""
+    spans = []
+    opened = None  # (fence char, fence length, start offset, is_diagram)
+    pos = 0
+    for line in text.splitlines(keepends=True):
+        if opened is None:
+            m = re.match(r'[ \t]*(`{3,}|~{3,})[ \t]*(\S*)', line)
+            if m:
+                opened = (m.group(1)[0], len(m.group(1)), pos,
+                          m.group(2).lower() == 'diagram')
+        else:
+            m = re.match(r'[ \t]*(`{3,}|~{3,})[ \t]*$', line)
+            if m and m.group(1)[0] == opened[0] and len(m.group(1)) >= opened[1]:
+                if not opened[3]:
+                    spans.append((opened[2], pos + len(line)))
+                opened = None
+        pos += len(line)
+    if opened is not None and not opened[3]:
+        spans.append((opened[2], pos))
+    return spans
 
 
 def _diagram_inline(text):
@@ -1518,8 +1602,11 @@ def enable_md_in_html(text):
                 return f"{prefix}{tag}{attrs} markdown=\"1\"{suffix}"
             return m.group(0)
             
-        line = html_block_re.sub(_repl, line)
-        new_lines.append(line)
+        # Only touch tags outside inline code spans (odd parts are `code`).
+        parts = re.split(r'(`+[^`]*`+)', line)
+        for idx in range(0, len(parts), 2):
+            parts[idx] = html_block_re.sub(_repl, parts[idx])
+        new_lines.append(''.join(parts))
     return '\n'.join(new_lines)
 
 
@@ -1655,8 +1742,18 @@ for order, md_path in enumerate(md_files, start=1):
 
     # Comment form first (it may capture an optional trailing ASCII fence),
     # then the plain ```diagram fenced form.
-    md_text = DIAGRAM_COMMENT_RE.sub(_stash_diagram, md_text)
-    md_text = DIAGRAM_FENCE_RE.sub(_stash_diagram, md_text)
+    def _stash_outside_code(regex, text):
+        """Stash diagram matches, leaving examples inside code fences as text."""
+        spans = _fenced_code_spans(text)
+
+        def _sub(m):
+            if any(s <= m.start() < e for s, e in spans):
+                return m.group(0)
+            return _stash_diagram(m)
+        return regex.sub(_sub, text)
+
+    md_text = _stash_outside_code(DIAGRAM_COMMENT_RE, md_text)
+    md_text = _stash_outside_code(DIAGRAM_FENCE_RE, md_text)
     md_text = colorize_ink(md_text)
 
     md_text, bq_code_stashes = stash_blockquote_code_blocks(md_text)
@@ -1755,7 +1852,7 @@ HTML_TEMPLATE = r'''<!DOCTYPE html>
 <!-- Typography -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Google+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Google+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <!-- Syntax highlighting is baked in at build time (Pygments); no runtime highlighter needed. -->
 <script>
 window.MathJax = {
@@ -1874,7 +1971,7 @@ window.MathJax = {
     --nav-hl-toc-bg: rgba(230,180,80,0.16);
     --scrollbar-thumb: #2a2e40;
 
-    /* Prose ink colors (strategy notes). Dark-mode lifts of the light hues
+    /* Prose ink colors. Dark-mode lifts of the light hues
        so rust / navy / olive / purple / fail / pass stay readable on ink. */
     --gc: #e8926a;
     --cc: #8eb4e3;
@@ -1971,7 +2068,7 @@ window.MathJax = {
     --nav-hl-toc-bg: rgba(184,115,15,0.14);
     --scrollbar-thumb: #d0d4e2;
 
-    /* Prose ink colors — exact strategy-notes hues on cream paper. */
+    /* Prose ink colors on cream paper. */
     --gc: #9a3412;
     --cc: #1d4e89;
     --st: #3f6212;
@@ -3464,7 +3561,7 @@ body.nav-condensed .nav-doc-title {
 .tab-content strong { color: var(--text-strong); font-weight: 700; }
 .tab-content em { color: var(--text-primary); font-style: italic; }
 
-/* Colored prose, same classes as the strategy notes:
+/* Colored prose:
    {gc}…{/gc} {cc}…{/cc} {st}…{/st} {dy}…{/dy} {fail}…{/fail} {pass}…{/pass}
    Aliases (rust, blue, green, …) compile to these classes. Kept off the
    diagram color names (green, red, …) so ```diagram boxes are not restyled.
@@ -3531,6 +3628,82 @@ body[data-scheme="paper"][data-theme="light"] .tab-content code.has-linenos .cl:
 body[data-scheme="paper"][data-theme="light"] .tab-content code.has-linenos .cl.line-active {
     background: rgba(28, 25, 21, 0.06);
 }
+
+/* Sage: Space Grotesk headings and table heads over Inter prose, flat
+   cards, no shadows. Colors come from SCHEME_UI / SYNTAX_SCHEMES. Headings
+   keep their own face, so the Aa reading-font picker only changes prose. */
+body[data-scheme="sage"] .tab-content {
+    font-size: calc(16px * var(--font-scale, 1));
+    line-height: 1.65;
+}
+body[data-scheme="sage"] .tab-content h1,
+body[data-scheme="sage"] .tab-content h2,
+body[data-scheme="sage"] .tab-content h3,
+body[data-scheme="sage"] .tab-content h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+body[data-scheme="sage"] .tab-content h2 {
+    border-left: none;
+    padding-left: 0;
+}
+body[data-scheme="sage"] .tab-content th {
+    font-family: var(--font-display);
+    font-size: calc(13px * var(--font-scale, 1));
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--text-primary);
+}
+body[data-scheme="sage"] .tab-content table {
+    background: var(--paper-card);
+    box-shadow: none;
+}
+body[data-scheme="sage"] .tab-content pre {
+    box-shadow: none;
+}
+
+/* === Diagrams: inline SVG ===
+   Author a figure as raw HTML in Markdown, with no blank lines inside it:
+     <figure><div class="fig"><svg viewBox="0 0 720 200"> ... </svg></div>
+     <figcaption>Figure 1.1. Caption.</figcaption></figure>
+   The s-* and t-* classes pick colors and fonts from the active theme, so a
+   diagram follows light/dark and every color scheme. Accent is the theme's
+   accent; the "warn" role uses the theme's secondary highlight (the TOC hue). */
+.tab-content figure { margin: 24px 0; }
+.tab-content .fig {
+    overflow-x: auto;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-main);
+    border-radius: var(--radius-md);
+    padding: 14px;
+}
+.tab-content .fig svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.tab-content figcaption {
+    font-size: calc(13px * var(--font-scale, 1));
+    color: var(--text-muted);
+    margin-top: 8px;
+    max-width: 68ch;
+}
+/* Shapes and lines */
+.tab-content .fig .s-bg         { fill: var(--bg-sidebar); }
+.tab-content .fig .s-box        { fill: var(--bg-sidebar); stroke: var(--border-main); stroke-width: 1.2; }
+.tab-content .fig .s-soft       { fill: var(--bg-code-block); stroke: var(--border-main); stroke-width: 1.2; }
+.tab-content .fig .s-acc        { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.tab-content .fig .s-accfill    { fill: var(--accent); }
+.tab-content .fig .s-warn       { fill: var(--nav-hl-toc-bg); stroke: var(--nav-hl-toc); stroke-width: 1.4; }
+.tab-content .fig .s-warnfill   { fill: var(--nav-hl-toc); }
+.tab-content .fig .s-line       { stroke: var(--border-main); stroke-width: 1; fill: none; }
+.tab-content .fig .s-arrow      { stroke: var(--text-muted); stroke-width: 1.4; fill: none; }
+.tab-content .fig .s-arrow-acc  { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+.tab-content .fig .s-arrow-warn { stroke: var(--nav-hl-toc); stroke-width: 1.6; fill: none; }
+/* Text */
+.tab-content .fig .t       { fill: var(--text-primary); font-family: var(--font-sans); font-size: 12px; }
+.tab-content .fig .t-b     { fill: var(--text-strong); font-family: var(--font-display, var(--font-sans)); font-size: 13px; font-weight: 600; }
+.tab-content .fig .t-m     { fill: var(--text-muted); font-family: var(--font-sans); font-size: 11px; }
+.tab-content .fig .t-mono  { fill: var(--text-primary); font-family: var(--font-mono); font-size: 11px; }
+.tab-content .fig .t-acc   { fill: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+.tab-content .fig .t-warn  { fill: var(--nav-hl-toc); font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
 
 /* === Inline code === */
 .tab-content code {
@@ -4729,6 +4902,7 @@ const SCHEME_SWATCHES = {
     ayu:          ['#ff8f40', '#aad94c', '#ffb454', '#59c2ff'],
     catppuccin:   ['#cba6f7', '#a6e3a1', '#89b4fa', '#fab387'],
     paper:        ['#9a3412', '#1d4e89', '#3f6212', '#6b21a8'],
+    sage:         ['#0b7a60', '#a8550a', '#1f5f8b', '#6b46a8'],
     classic:      ['#ff7b72', '#a5d6ff', '#d2a8ff', '#7ee787'],
     highcontrast: ['#4fc1ff', '#ffb86c', '#fff95e', '#4effe3']
 };
@@ -6066,7 +6240,7 @@ if (tabMatch) {
 }
 
 /* ───── Liquid glass: real SVG-displacement refraction ─────
-   Inspired by deepika-builds/liquid-glass. Instead of a plain frosted
+   Instead of a plain frosted
    backdrop, each glass surface bends the page behind it at its rim (with a
    faint prism fringe) via a per-element SVG displacement-map backdrop-filter,
    while the interior stays legible. Two presets give light and dark mode a
