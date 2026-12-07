@@ -926,6 +926,132 @@ SYNTAX_SCHEMES = [
             'error': '#14532d',
         },
     }),
+    # Gruvbox: warm retro earthy brown/cream with amber, terracotta & aqua.
+    ('gruvbox', 'Gruvbox', {
+        'dark': {
+            'bg': '#1d2021', 'border': '#504945', 'base': '#ebdbb2',
+            'comment': '#928374', 'keyword': '#fb4934', 'type': '#fabd2f',
+            'operator': '#fe8019', 'string': '#b8bb26', 'number': '#d3869b',
+            'function': '#b8bb26', 'decorator': '#fe8019', 'klass': '#fabd2f',
+            'namespace': '#8ec07c', 'builtin': '#83a598', 'constant': '#d3869b',
+            'variable': '#ebdbb2', 'attribute': '#83a598', 'tag': '#fb4934',
+            'error': '#fb4934',
+        },
+        'light': {
+            'bg': '#f2e5bc', 'border': '#d5c4a1', 'base': '#3c3836',
+            'comment': '#928374', 'keyword': '#9d0006', 'type': '#b57614',
+            'operator': '#af3a03', 'string': '#79740e', 'number': '#8f3f71',
+            'function': '#79740e', 'decorator': '#af3a03', 'klass': '#b57614',
+            'namespace': '#427b58', 'builtin': '#076678', 'constant': '#8f3f71',
+            'variable': '#3c3836', 'attribute': '#076678', 'tag': '#9d0006',
+            'error': '#9d0006',
+        },
+    }),
+    # Nord: arctic frost-blue & slate palette.
+    ('nord', 'Nord', {
+        'dark': {
+            'bg': '#242933', 'border': '#434c5e', 'base': '#d8dee9',
+            'comment': '#616e88', 'keyword': '#81a1c1', 'type': '#8fbcbb',
+            'operator': '#81a1c1', 'string': '#a3be8c', 'number': '#b48ead',
+            'function': '#88c0d0', 'decorator': '#d08770', 'klass': '#8fbcbb',
+            'namespace': '#8fbcbb', 'builtin': '#88c0d0', 'constant': '#ebcb8b',
+            'variable': '#d8dee9', 'attribute': '#8fbcbb', 'tag': '#81a1c1',
+            'error': '#bf616a',
+        },
+        'light': {
+            'bg': '#e5e9f0', 'border': '#cbd5e1', 'base': '#2e3440',
+            'comment': '#64748b', 'keyword': '#3b5998', 'type': '#0f766e',
+            'operator': '#475569', 'string': '#3f6212', 'number': '#7e22ce',
+            'function': '#0369a1', 'decorator': '#c2410c', 'klass': '#0f766e',
+            'namespace': '#0f766e', 'builtin': '#0369a1', 'constant': '#b45309',
+            'variable': '#2e3440', 'attribute': '#0369a1', 'tag': '#3b5998',
+            'error': '#be123c',
+        },
+    }),
+    # Solarized: Ethan Schoonover's low-eye-strain teal-navy & warm parchment.
+    ('solarized', 'Solarized', {
+        'dark': {
+            'bg': '#073642', 'border': '#134b57', 'base': '#93a1a1',
+            'comment': '#586e75', 'keyword': '#859900', 'type': '#b58900',
+            'operator': '#859900', 'string': '#2aa198', 'number': '#d33682',
+            'function': '#268bd2', 'decorator': '#cb4b16', 'klass': '#b58900',
+            'namespace': '#268bd2', 'builtin': '#268bd2', 'constant': '#cb4b16',
+            'variable': '#839496', 'attribute': '#268bd2', 'tag': '#268bd2',
+            'error': '#dc322f',
+        },
+        'light': {
+            'bg': '#eee8d5', 'border': '#d8d0b8', 'base': '#586e75',
+            'comment': '#93a1a1', 'keyword': '#859900', 'type': '#b58900',
+            'operator': '#859900', 'string': '#2aa198', 'number': '#d33682',
+            'function': '#268bd2', 'decorator': '#cb4b16', 'klass': '#b58900',
+            'namespace': '#268bd2', 'builtin': '#268bd2', 'constant': '#cb4b16',
+            'variable': '#657b83', 'attribute': '#268bd2', 'tag': '#268bd2',
+            'error': '#dc322f',
+        },
+    }),
+    # Dracula: charcoal-violet with vibrant pink, cyan, purple & green.
+    ('dracula', 'Dracula', {
+        'dark': {
+            'bg': '#21222c', 'border': '#44475a', 'base': '#f8f8f2',
+            'comment': '#6272a4', 'keyword': '#ff79c6', 'type': '#8be9fd',
+            'operator': '#ff79c6', 'string': '#f1fa8c', 'number': '#bd93f9',
+            'function': '#50fa7b', 'decorator': '#ffb86c', 'klass': '#8be9fd',
+            'namespace': '#8be9fd', 'builtin': '#8be9fd', 'constant': '#bd93f9',
+            'variable': '#f8f8f2', 'attribute': '#50fa7b', 'tag': '#ff79c6',
+            'error': '#ff5555', 'italic_types': True,
+        },
+        'light': {
+            'bg': '#f4f4f8', 'border': '#d6d6e2', 'base': '#282a36',
+            'comment': '#6b7280', 'keyword': '#db2777', 'type': '#0891b2',
+            'operator': '#db2777', 'string': '#b45309', 'number': '#7c3aed',
+            'function': '#059669', 'decorator': '#ea580c', 'klass': '#0891b2',
+            'namespace': '#0891b2', 'builtin': '#0891b2', 'constant': '#7c3aed',
+            'variable': '#282a36', 'attribute': '#059669', 'tag': '#db2777',
+            'error': '#dc2626', 'italic_types': True,
+        },
+    }),
+    # Amber CRT: warm amber phosphor on pure black (retro terminal sister to Hacker).
+    ('amber', 'Amber CRT', {
+        'dark': {
+            'bg': '#050300', 'border': '#4a2e00', 'base': '#ffb000',
+            'comment': '#7a4b00', 'keyword': '#ffe082', 'type': '#ff8f00',
+            'operator': '#ffa000', 'string': '#ffd54f', 'number': '#ffcc80',
+            'function': '#ffb300', 'decorator': '#ffca28', 'klass': '#ff8f00',
+            'namespace': '#ffa726', 'builtin': '#ffe082', 'constant': '#ffcc80',
+            'variable': '#ffb000', 'attribute': '#ffd54f', 'tag': '#ffb300',
+            'error': '#ff6f00',
+        },
+        'light': {
+            'bg': '#fef6e4', 'border': '#e5c98b', 'base': '#5c3300',
+            'comment': '#9c6b30', 'keyword': '#78350f', 'type': '#b45309',
+            'operator': '#92400e', 'string': '#a16207', 'number': '#c2410c',
+            'function': '#78350f', 'decorator': '#b45309', 'klass': '#b45309',
+            'namespace': '#92400e', 'builtin': '#78350f', 'constant': '#c2410c',
+            'variable': '#5c3300', 'attribute': '#a16207', 'tag': '#78350f',
+            'error': '#9a3412',
+        },
+    }),
+    # Monochrome: pure zero-hue grayscale for distraction-free e-ink reading.
+    ('monochrome', 'Monochrome', {
+        'dark': {
+            'bg': '#141414', 'border': '#333333', 'base': '#e5e5e5',
+            'comment': '#737373', 'keyword': '#ffffff', 'type': '#d4d4d4',
+            'operator': '#a3a3a3', 'string': '#bfbfbf', 'number': '#d4d4d4',
+            'function': '#f5f5f5', 'decorator': '#a3a3a3', 'klass': '#e5e5e5',
+            'namespace': '#d4d4d4', 'builtin': '#f5f5f5', 'constant': '#d4d4d4',
+            'variable': '#e5e5e5', 'attribute': '#bfbfbf', 'tag': '#ffffff',
+            'error': '#ffffff', 'italic_types': True,
+        },
+        'light': {
+            'bg': '#f5f5f5', 'border': '#d4d4d4', 'base': '#171717',
+            'comment': '#737373', 'keyword': '#000000', 'type': '#262626',
+            'operator': '#525252', 'string': '#404040', 'number': '#262626',
+            'function': '#000000', 'decorator': '#525252', 'klass': '#171717',
+            'namespace': '#262626', 'builtin': '#000000', 'constant': '#262626',
+            'variable': '#171717', 'attribute': '#404040', 'tag': '#000000',
+            'error': '#000000', 'italic_types': True,
+        },
+    }),
     # The original htmler palette (GitHub-flavored code tokens on htmler's own
     # blue chrome). Kept verbatim as 'Classic' — this is the pre-theme-overhaul
     # look, renamed from the former 'Default'. Handled specially in
@@ -1102,6 +1228,92 @@ SCHEME_UI = {
                   'h1': '#022c0c', 'h2': '#006b1b', 'h3': '#047857', 'h4': '#3f6212',
                   'inline': '#047857', 'table': '#022c0c',
                   'font': _HACKER_FONT, 'flat': True},
+    },
+    'gruvbox': {
+        'dark':  {'bg': '#282828', 'content': '#282828', 'surface': '#1d2021',
+                  'elev': '#3c3836', 'card': '#32302f',
+                  'border': '#504945', 'text': '#ebdbb2', 'text2': '#d5c4a1',
+                  'text3': '#928374', 'accent': '#fabd2f', 'toc': '#fe8019',
+                  'h1': '#fbf1c7', 'h2': '#fabd2f', 'h3': '#b8bb26', 'h4': '#83a598',
+                  'inline': '#fe8019', 'table': '#fabd2f'},
+        'light': {'bg': '#fbf1c7', 'content': '#fbf1c7', 'surface': '#f2e5bc',
+                  'elev': '#ebdbb2', 'card': '#fff8df',
+                  'border': '#d5c4a1', 'text': '#3c3836', 'text2': '#504945',
+                  'text3': '#7c6f64', 'accent': '#af3a03', 'toc': '#79740e',
+                  'h1': '#282828', 'h2': '#9d0006', 'h3': '#79740e', 'h4': '#076678',
+                  'inline': '#af3a03', 'table': '#3c3836'},
+    },
+    'nord': {
+        'dark':  {'bg': '#2e3440', 'content': '#2e3440', 'surface': '#242933',
+                  'elev': '#3b4252', 'card': '#3b4252',
+                  'border': '#434c5e', 'text': '#eceff4', 'text2': '#d8dee9',
+                  'text3': '#8892a4', 'accent': '#88c0d0', 'toc': '#a3be8c',
+                  'h1': '#eceff4', 'h2': '#88c0d0', 'h3': '#81a1c1', 'h4': '#a3be8c',
+                  'inline': '#8fbcbb', 'table': '#88c0d0'},
+        'light': {'bg': '#eceff4', 'content': '#eceff4', 'surface': '#ffffff',
+                  'elev': '#e5e9f0', 'card': '#ffffff',
+                  'border': '#d8dee9', 'text': '#2e3440', 'text2': '#4c566a',
+                  'text3': '#64748b', 'accent': '#3b5998', 'toc': '#0f766e',
+                  'h1': '#2e3440', 'h2': '#3b5998', 'h3': '#0369a1', 'h4': '#0f766e',
+                  'inline': '#0369a1', 'table': '#2e3440'},
+    },
+    'solarized': {
+        'dark':  {'bg': '#002b36', 'content': '#002b36', 'surface': '#073642',
+                  'elev': '#0a3f4d', 'card': '#073642',
+                  'border': '#134b57', 'text': '#93a1a1', 'text2': '#839496',
+                  'text3': '#586e75', 'accent': '#268bd2', 'toc': '#2aa198',
+                  'h1': '#fdf6e3', 'h2': '#268bd2', 'h3': '#2aa198', 'h4': '#b58900',
+                  'inline': '#cb4b16', 'table': '#93a1a1'},
+        'light': {'bg': '#fdf6e3', 'content': '#fdf6e3', 'surface': '#eee8d5',
+                  'elev': '#e6dfc8', 'card': '#fffdf5',
+                  'border': '#d8d0b8', 'text': '#586e75', 'text2': '#657b83',
+                  'text3': '#93a1a1', 'accent': '#268bd2', 'toc': '#2aa198',
+                  'h1': '#073642', 'h2': '#268bd2', 'h3': '#2aa198', 'h4': '#b58900',
+                  'inline': '#cb4b16', 'table': '#073642'},
+    },
+    'dracula': {
+        'dark':  {'bg': '#282a36', 'content': '#282a36', 'surface': '#21222c',
+                  'elev': '#343746', 'card': '#2e303e',
+                  'border': '#44475a', 'text': '#f8f8f2', 'text2': '#cfd2e0',
+                  'text3': '#6272a4', 'accent': '#bd93f9', 'toc': '#ff79c6',
+                  'h1': '#f8f8f2', 'h2': '#ff79c6', 'h3': '#8be9fd', 'h4': '#50fa7b',
+                  'inline': '#50fa7b', 'table': '#bd93f9'},
+        'light': {'bg': '#f8f8f2', 'content': '#f8f8f2', 'surface': '#ffffff',
+                  'elev': '#eeeee8', 'card': '#ffffff',
+                  'border': '#d6d6e2', 'text': '#282a36', 'text2': '#4b5563',
+                  'text3': '#6b7280', 'accent': '#7c3aed', 'toc': '#db2777',
+                  'h1': '#1e1f29', 'h2': '#db2777', 'h3': '#0891b2', 'h4': '#059669',
+                  'inline': '#059669', 'table': '#7c3aed'},
+    },
+    'amber': {
+        'dark':  {'bg': '#000000', 'content': '#000000', 'surface': '#060400',
+                  'elev': '#140d00', 'card': '#060400',
+                  'border': '#4a2e00', 'text': '#ffb000', 'text2': '#d48806',
+                  'text3': '#8c5800', 'accent': '#ffe082', 'toc': '#ff8f00',
+                  'h1': '#ffe082', 'h2': '#ffb000', 'h3': '#ff8f00', 'h4': '#ffd54f',
+                  'inline': '#ffd54f', 'table': '#ffe082',
+                  'font': _HACKER_FONT, 'flat': True},
+        'light': {'bg': '#fffbf0', 'content': '#fffbf0', 'surface': '#ffffff',
+                  'elev': '#fef3c7', 'card': '#ffffff',
+                  'border': '#e5c98b', 'text': '#5c3300', 'text2': '#78350f',
+                  'text3': '#9c6b30', 'accent': '#b45309', 'toc': '#92400e',
+                  'h1': '#451a03', 'h2': '#78350f', 'h3': '#b45309', 'h4': '#a16207',
+                  'inline': '#b45309', 'table': '#451a03',
+                  'font': _HACKER_FONT, 'flat': True},
+    },
+    'monochrome': {
+        'dark':  {'bg': '#111111', 'content': '#111111', 'surface': '#0a0a0a',
+                  'elev': '#1c1c1c', 'card': '#161616',
+                  'border': '#333333', 'text': '#e5e5e5', 'text2': '#a3a3a3',
+                  'text3': '#737373', 'accent': '#ffffff', 'toc': '#d4d4d4',
+                  'h1': '#ffffff', 'h2': '#e5e5e5', 'h3': '#d4d4d4', 'h4': '#a3a3a3',
+                  'inline': '#ffffff', 'table': '#ffffff', 'flat': True},
+        'light': {'bg': '#fafafa', 'content': '#fafafa', 'surface': '#ffffff',
+                  'elev': '#f0f0f0', 'card': '#ffffff',
+                  'border': '#d4d4d4', 'text': '#171717', 'text2': '#404040',
+                  'text3': '#737373', 'accent': '#000000', 'toc': '#262626',
+                  'h1': '#000000', 'h2': '#171717', 'h3': '#262626', 'h4': '#404040',
+                  'inline': '#000000', 'table': '#000000', 'flat': True},
     },
     'highcontrast': {
         'dark':  {'bg': '#000000', 'surface': '#0d0d0d', 'elev': '#1a1a1a',
@@ -3734,6 +3946,47 @@ body[data-scheme="hacker"][data-theme="dark"] .tab-content pre {
     box-shadow: none;
 }
 
+/* Amber CRT: warm phosphor amber-on-black terminal aesthetic. */
+body[data-scheme="amber"][data-theme="dark"] {
+    background: #000000;
+}
+body[data-scheme="amber"][data-theme="dark"] .tab-content h1,
+body[data-scheme="amber"][data-theme="dark"] .tab-content h2,
+body[data-scheme="amber"][data-theme="dark"] .tab-content h3 {
+    text-shadow: 0 0 8px rgba(255, 176, 0, 0.32);
+}
+body[data-scheme="amber"] ::selection {
+    background: #ffb000;
+    color: #000000;
+}
+body[data-scheme="amber"][data-theme="light"] ::selection {
+    background: #78350f;
+    color: #ffffff;
+}
+body[data-scheme="amber"][data-theme="dark"] .tab-content table,
+body[data-scheme="amber"][data-theme="dark"] .tab-content blockquote {
+    background: #060400;
+    border-color: #4a2e00;
+    box-shadow: none;
+}
+body[data-scheme="amber"][data-theme="dark"] .tab-content pre {
+    background: #050300;
+    border-color: #4a2e00;
+    box-shadow: none;
+}
+
+/* Monochrome: pure grayscale e-ink look with subtle weight hierarchy. */
+body[data-scheme="monochrome"] .tab-content h2 {
+    border-left-color: var(--border-main);
+}
+body[data-scheme="monochrome"] .tab-content pre code.pygcode .k,
+body[data-scheme="monochrome"] .tab-content pre code.pygcode .kd,
+body[data-scheme="monochrome"] .tab-content pre code.pygcode .kn,
+body[data-scheme="monochrome"] .tab-content pre code.pygcode .kp,
+body[data-scheme="monochrome"] .tab-content pre code.pygcode .kr {
+    font-weight: 700;
+}
+
 /* === Diagrams: inline SVG ===
    Author a figure as raw HTML in Markdown, with no blank lines inside it:
      <figure><div class="fig"><svg viewBox="0 0 720 200"> ... </svg></div>
@@ -4975,6 +5228,12 @@ const SCHEME_SWATCHES = {
     paper:        ['#9a3412', '#1d4e89', '#3f6212', '#6b21a8'],
     sage:         ['#0b7a60', '#a8550a', '#1f5f8b', '#6b46a8'],
     hacker:       ['#a6ff96', '#39ff14', '#00e676', '#76ff03'],
+    gruvbox:      ['#fb4934', '#fabd2f', '#b8bb26', '#83a598'],
+    nord:         ['#88c0d0', '#81a1c1', '#a3be8c', '#ebcb8b'],
+    solarized:    ['#268bd2', '#2aa198', '#859900', '#cb4b16'],
+    dracula:      ['#ff79c6', '#bd93f9', '#8be9fd', '#50fa7b'],
+    amber:        ['#ffe082', '#ffb000', '#ff8f00', '#ffd54f'],
+    monochrome:   ['#ffffff', '#a3a3a3', '#525252', '#171717'],
     classic:      ['#ff7b72', '#a5d6ff', '#d2a8ff', '#7ee787'],
     highcontrast: ['#4fc1ff', '#ffb86c', '#fff95e', '#4effe3']
 };
