@@ -904,6 +904,28 @@ SYNTAX_SCHEMES = [
             'error': '#b42318',
         },
     }),
+    # Hacker: classic phosphor green-on-black terminal aesthetic with distinct
+    # shades of green across headings, sidebar, prose, and code tokens.
+    ('hacker', 'Hacker', {
+        'dark': {
+            'bg': '#030b03', 'border': '#145214', 'base': '#22e555',
+            'comment': '#266b35', 'keyword': '#a6ff96', 'type': '#00bfa5',
+            'operator': '#4ade80', 'string': '#76ff03', 'number': '#b2ff59',
+            'function': '#00ff41', 'decorator': '#69f0ae', 'klass': '#00e676',
+            'namespace': '#1de9b6', 'builtin': '#86efac', 'constant': '#ccff90',
+            'variable': '#22e555', 'attribute': '#69f0ae', 'tag': '#39ff14',
+            'error': '#a3e635',
+        },
+        'light': {
+            'bg': '#edf9ef', 'border': '#a7d7b2', 'base': '#0a4718',
+            'comment': '#3b7a4b', 'keyword': '#022c0c', 'type': '#047857',
+            'operator': '#166534', 'string': '#3f6212', 'number': '#15803d',
+            'function': '#006b1b', 'decorator': '#065f46', 'klass': '#047857',
+            'namespace': '#0d9488', 'builtin': '#008a24', 'constant': '#4d7c0f',
+            'variable': '#0a4718', 'attribute': '#059669', 'tag': '#006b1b',
+            'error': '#14532d',
+        },
+    }),
     # The original htmler palette (GitHub-flavored code tokens on htmler's own
     # blue chrome). Kept verbatim as 'Classic' — this is the pre-theme-overhaul
     # look, renamed from the former 'Default'. Handled specially in
@@ -965,6 +987,8 @@ _SAGE_BODY_FONT = ('"Inter", -apple-system, "Segoe UI", Roboto, '
                    '"Helvetica Neue", Arial, sans-serif')
 _SAGE_DISPLAY_FONT = ('"Space Grotesk", "Helvetica Neue", Arial, '
                       'sans-serif')
+_HACKER_FONT = ('"JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", '
+                'Consolas, monospace')
 
 # Whole-page UI palette per scheme+mode. These drive the CSS custom properties
 # (page/sidebar/header backgrounds, borders, text, accent), so switching scheme
@@ -1060,6 +1084,24 @@ SCHEME_UI = {
                   'inline': '#0b7a60', 'table': '#56645f',
                   'font': _SAGE_BODY_FONT, 'display': _SAGE_DISPLAY_FONT,
                   'flat': True},
+    },
+    # Hacker: pure black background with differentiable shades of green across
+    # headings, sidebar, prose, inline code, and code blocks.
+    'hacker': {
+        'dark':  {'bg': '#000000', 'content': '#000000', 'surface': '#020802',
+                  'elev': '#051405', 'card': '#020802',
+                  'border': '#145214', 'text': '#18d64b', 'text2': '#149e38',
+                  'text3': '#17692c', 'accent': '#39ff14', 'toc': '#76ff03',
+                  'h1': '#a6ff96', 'h2': '#39ff14', 'h3': '#00e676', 'h4': '#76ff03',
+                  'inline': '#69f0ae', 'table': '#a6ff96',
+                  'font': _HACKER_FONT, 'flat': True},
+        'light': {'bg': '#f4fff6', 'content': '#f4fff6', 'surface': '#ffffff',
+                  'elev': '#e6f7ea', 'card': '#ffffff',
+                  'border': '#a7d7b2', 'text': '#0a4718', 'text2': '#166534',
+                  'text3': '#3b7a4b', 'accent': '#008a24', 'toc': '#3f6212',
+                  'h1': '#022c0c', 'h2': '#006b1b', 'h3': '#047857', 'h4': '#3f6212',
+                  'inline': '#047857', 'table': '#022c0c',
+                  'font': _HACKER_FONT, 'flat': True},
     },
     'highcontrast': {
         'dark':  {'bg': '#000000', 'surface': '#0d0d0d', 'elev': '#1a1a1a',
@@ -3663,6 +3705,35 @@ body[data-scheme="sage"] .tab-content pre {
     box-shadow: none;
 }
 
+/* Hacker: classic phosphor green-on-black terminal aesthetic. */
+body[data-scheme="hacker"][data-theme="dark"] {
+    background: #000000;
+}
+body[data-scheme="hacker"][data-theme="dark"] .tab-content h1,
+body[data-scheme="hacker"][data-theme="dark"] .tab-content h2,
+body[data-scheme="hacker"][data-theme="dark"] .tab-content h3 {
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+}
+body[data-scheme="hacker"] ::selection {
+    background: #00ff41;
+    color: #000000;
+}
+body[data-scheme="hacker"][data-theme="light"] ::selection {
+    background: #006b1b;
+    color: #ffffff;
+}
+body[data-scheme="hacker"][data-theme="dark"] .tab-content table,
+body[data-scheme="hacker"][data-theme="dark"] .tab-content blockquote {
+    background: #020802;
+    border-color: #145214;
+    box-shadow: none;
+}
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre {
+    background: #030b03;
+    border-color: #145214;
+    box-shadow: none;
+}
+
 /* === Diagrams: inline SVG ===
    Author a figure as raw HTML in Markdown, with no blank lines inside it:
      <figure><div class="fig"><svg viewBox="0 0 720 200"> ... </svg></div>
@@ -4903,6 +4974,7 @@ const SCHEME_SWATCHES = {
     catppuccin:   ['#cba6f7', '#a6e3a1', '#89b4fa', '#fab387'],
     paper:        ['#9a3412', '#1d4e89', '#3f6212', '#6b21a8'],
     sage:         ['#0b7a60', '#a8550a', '#1f5f8b', '#6b46a8'],
+    hacker:       ['#a6ff96', '#39ff14', '#00e676', '#76ff03'],
     classic:      ['#ff7b72', '#a5d6ff', '#d2a8ff', '#7ee787'],
     highcontrast: ['#4fc1ff', '#ffb86c', '#fff95e', '#4effe3']
 };
