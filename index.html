@@ -1820,6 +1820,35 @@ body[data-scheme="sage"] .tab-content pre {
     box-shadow: none;
 }
 
+/* Hacker: classic phosphor green-on-black terminal aesthetic. */
+body[data-scheme="hacker"][data-theme="dark"] {
+    background: #000000;
+}
+body[data-scheme="hacker"][data-theme="dark"] .tab-content h1,
+body[data-scheme="hacker"][data-theme="dark"] .tab-content h2,
+body[data-scheme="hacker"][data-theme="dark"] .tab-content h3 {
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.35);
+}
+body[data-scheme="hacker"] ::selection {
+    background: #00ff41;
+    color: #000000;
+}
+body[data-scheme="hacker"][data-theme="light"] ::selection {
+    background: #006b1b;
+    color: #ffffff;
+}
+body[data-scheme="hacker"][data-theme="dark"] .tab-content table,
+body[data-scheme="hacker"][data-theme="dark"] .tab-content blockquote {
+    background: #020802;
+    border-color: #145214;
+    box-shadow: none;
+}
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre {
+    background: #030b03;
+    border-color: #145214;
+    box-shadow: none;
+}
+
 /* === Diagrams: inline SVG ===
    Author a figure as raw HTML in Markdown, with no blank lines inside it:
      <figure><div class="fig"><svg viewBox="0 0 720 200"> ... </svg></div>
@@ -2251,6 +2280,46 @@ body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .na {
 body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .nt { color: #0b7a60; }
 body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .err { color: #b42318; }
 body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .c, body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .ch, body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .cm, body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .c1, body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .cs, body[data-scheme="sage"][data-theme="light"] .tab-content pre code.pygcode .cd { font-style: italic; }
+body[data-scheme="hacker"][data-theme="dark"] { --bg-body: #000000; --bg-sidebar: #020802; --bg-content: #000000; --bg-header: rgba(2,8,2,0.82); --glass-bg: linear-gradient(180deg, rgba(2,8,2,0.85) 0%, rgba(2,8,2,0.6) 100%); --glass-border: rgba(20,82,20,0.7); --bg-code-block: #030b03; --bg-code-inline: #051405; --bg-table-even: #051405; --bg-table-head: #051405; --bg-blockquote: #051405; --bg-search-input: #051405; --bg-search-overlay-inner: #020802; --bg-sr-item-hover: #051405; --bg-sr-item-border: #145214; --border-main: #145214; --border-header: #145214; --border-input: #145214; --border-table: #145214; --border-code: #145214; --text-primary: #18d64b; --text-secondary: #149e38; --text-muted: #17692c; --text-strong: #18d64b; --text-blockquote: #149e38; --text-heading-h1: #a6ff96; --text-heading-h2: #39ff14; --text-heading-h3: #00e676; --text-heading-h4: #76ff03; --text-code-inline: #69f0ae; --text-link: #39ff14; --text-link-hover: #70ff56; --text-tab-active: #39ff14; --text-table-header: #a6ff96; --accent: #39ff14; --accent-soft: rgba(57,255,20,0.14); --accent-strong: rgba(57,255,20,0.3); --sidebar-toggle-bg: #051405; --sidebar-toggle-border: #145214; --sidebar-toggle-hover: #07270c; --nav-active-bg: rgba(57,255,20,0.12); --nav-doc-active-bg: #39ff14; --nav-doc-active-fg: #000000; --nav-hl-doc: #39ff14; --nav-hl-doc-bg: rgba(57,255,20,0.14); --nav-hl-toc: #76ff03; --nav-hl-toc-bg: rgba(118,255,3,0.15); --scrollbar-thumb: #15661c; --font-sans: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", Consolas, monospace; --shadow-sm: none; --shadow-md: none; --shadow-lg: none; --paper-card: #020802; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre { background: #030b03; border-color: #145214; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code { color: #22e555; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .c, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .ch, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cm, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cp, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cpf, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .c1, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cs, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cd { color: #266b35; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .k, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .kc, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .kd, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .kn, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .kp, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .kr { color: #a6ff96; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .kt { color: #00bfa5; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .o, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .ow { color: #4ade80; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .s, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .sa, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .sb, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .sc, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .dl, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .sd, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .s2, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .se, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .sh, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .si, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .sx, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .sr, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .s1, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .ss { color: #76ff03; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .m, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .mb, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .mf, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .mh, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .mi, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .mo, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .il { color: #b2ff59; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nf, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .fm { color: #00ff41; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nd { color: #69f0ae; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nc, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .ne { color: #00e676; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nn { color: #1de9b6; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nb, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .bp { color: #86efac; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .no { color: #ccff90; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nv, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .vc, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .vg, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .vi, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nl { color: #22e555; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .na { color: #69f0ae; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .nt { color: #39ff14; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .err { color: #a3e635; }
+body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .c, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .ch, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cm, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .c1, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cs, body[data-scheme="hacker"][data-theme="dark"] .tab-content pre code.pygcode .cd { font-style: italic; }
+body[data-scheme="hacker"][data-theme="light"] { --bg-body: #f4fff6; --bg-sidebar: #ffffff; --bg-content: #f4fff6; --bg-header: rgba(255,255,255,0.82); --glass-bg: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.6) 100%); --glass-border: rgba(167,215,178,0.7); --bg-code-block: #edf9ef; --bg-code-inline: #e6f7ea; --bg-table-even: #e6f7ea; --bg-table-head: #e6f7ea; --bg-blockquote: #e6f7ea; --bg-search-input: #e6f7ea; --bg-search-overlay-inner: #ffffff; --bg-sr-item-hover: #e6f7ea; --bg-sr-item-border: #a7d7b2; --border-main: #a7d7b2; --border-header: #a7d7b2; --border-input: #a7d7b2; --border-table: #a7d7b2; --border-code: #a7d7b2; --text-primary: #0a4718; --text-secondary: #166534; --text-muted: #3b7a4b; --text-strong: #0a4718; --text-blockquote: #166534; --text-heading-h1: #022c0c; --text-heading-h2: #006b1b; --text-heading-h3: #047857; --text-heading-h4: #3f6212; --text-code-inline: #047857; --text-link: #008a24; --text-link-hover: #00631a; --text-tab-active: #008a24; --text-table-header: #022c0c; --accent: #008a24; --accent-soft: rgba(0,138,36,0.14); --accent-strong: rgba(0,138,36,0.3); --sidebar-toggle-bg: #e6f7ea; --sidebar-toggle-border: #a7d7b2; --sidebar-toggle-hover: #d0e5d5; --nav-active-bg: rgba(0,138,36,0.12); --nav-doc-active-bg: #008a24; --nav-doc-active-fg: #f4fff6; --nav-hl-doc: #008a24; --nav-hl-doc-bg: rgba(0,138,36,0.14); --nav-hl-toc: #3f6212; --nav-hl-toc-bg: rgba(63,98,18,0.15); --scrollbar-thumb: #8fc19b; --font-sans: "JetBrains Mono", "Fira Code", "SF Mono", "Cascadia Code", Consolas, monospace; --shadow-sm: none; --shadow-md: none; --shadow-lg: none; --paper-card: #ffffff; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre { background: #edf9ef; border-color: #a7d7b2; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code { color: #0a4718; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .c, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .ch, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cm, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cp, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cpf, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .c1, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cs, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cd { color: #3b7a4b; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .k, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .kc, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .kd, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .kn, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .kp, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .kr { color: #022c0c; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .kt { color: #047857; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .o, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .ow { color: #166534; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .s, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .sa, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .sb, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .sc, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .dl, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .sd, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .s2, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .se, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .sh, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .si, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .sx, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .sr, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .s1, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .ss { color: #3f6212; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .m, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .mb, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .mf, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .mh, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .mi, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .mo, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .il { color: #15803d; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nf, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .fm { color: #006b1b; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nd { color: #065f46; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nc, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .ne { color: #047857; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nn { color: #0d9488; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nb, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .bp { color: #008a24; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .no { color: #4d7c0f; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nv, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .vc, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .vg, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .vi, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nl { color: #0a4718; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .na { color: #059669; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .nt { color: #006b1b; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .err { color: #14532d; }
+body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .c, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .ch, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cm, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .c1, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cs, body[data-scheme="hacker"][data-theme="light"] .tab-content pre code.pygcode .cd { font-style: italic; }
 body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .c, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .ch, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .cm, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .cp, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .cpf, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .c1, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .cs, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .cd { color: #8b949e; }
 body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .k, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .kc, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .kd, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .kn, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .kp, body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .kr { color: #ff7b72; }
 body[data-scheme="classic"][data-theme="dark"] .tab-content pre code.pygcode .kt { color: #ff7b72; }
@@ -4656,7 +4725,7 @@ document.addEventListener('keydown', (e) => {
    light variant; the light/dark toggle above picks which variant is shown, so
    the two controls compose. The choice is remembered across visits. ───── */
 /* - Nagesh N Nazare - */
-const SCHEMES = [{"id": "vscode", "label": "VS Code"}, {"id": "monokai", "label": "Monokai"}, {"id": "onedark", "label": "One Dark Pro"}, {"id": "tokyonight", "label": "Tokyo Night"}, {"id": "ayu", "label": "Ayu"}, {"id": "catppuccin", "label": "Catppuccin"}, {"id": "paper", "label": "Paper"}, {"id": "sage", "label": "Sage"}, {"id": "classic", "label": "Classic"}, {"id": "highcontrast", "label": "High Contrast"}];
+const SCHEMES = [{"id": "vscode", "label": "VS Code"}, {"id": "monokai", "label": "Monokai"}, {"id": "onedark", "label": "One Dark Pro"}, {"id": "tokyonight", "label": "Tokyo Night"}, {"id": "ayu", "label": "Ayu"}, {"id": "catppuccin", "label": "Catppuccin"}, {"id": "paper", "label": "Paper"}, {"id": "sage", "label": "Sage"}, {"id": "hacker", "label": "Hacker"}, {"id": "classic", "label": "Classic"}, {"id": "highcontrast", "label": "High Contrast"}];
 const DEFAULT_SCHEME = 'vscode';
 // A few representative token colors per scheme, used for the menu swatches.
 const SCHEME_SWATCHES = {
@@ -4668,6 +4737,7 @@ const SCHEME_SWATCHES = {
     catppuccin:   ['#cba6f7', '#a6e3a1', '#89b4fa', '#fab387'],
     paper:        ['#9a3412', '#1d4e89', '#3f6212', '#6b21a8'],
     sage:         ['#0b7a60', '#a8550a', '#1f5f8b', '#6b46a8'],
+    hacker:       ['#a6ff96', '#39ff14', '#00e676', '#76ff03'],
     classic:      ['#ff7b72', '#a5d6ff', '#d2a8ff', '#7ee787'],
     highcontrast: ['#4fc1ff', '#ffb86c', '#fff95e', '#4effe3']
 };
